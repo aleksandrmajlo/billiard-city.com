@@ -1,0 +1,115 @@
+name: Billiard City deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: billiard-city-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20.20.2'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build assets
+        run: npm run build
+
+      - name: Check Vite manifest
+        run: |
+          node -e '
+            const m = require("./public/build/manifest.json");
+            for (const key of ["resources/scss/billiard-city.scss", "resources/js/app.js"]) {
+              if (!m[key]) throw new Error("Missing manifest entry: " + key);
+            }
+          '
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_KEY"
+          test -n "$DEPLOY_KNOWN_HOSTS"
+          install -d -m 700 "$RUNNER_TEMP/billiard-ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/billiard-ssh/key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/billiard-ssh/known_hosts"
+          chmod 600 "$RUNNER_TEMP/billiard-ssh/key" "$RUNNER_TEMP/billiard-ssh/known_hosts"
+
+      - name: Preview deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          target="bill_c@5.9.194.218"
+          site="/var/www/bill_c/data/www/billiard-city.com"
+
+          ssh_args=(
+            -p 22
+            -i "$RUNNER_TEMP/billiard-ssh/key"
+            -o IdentitiesOnly=yes
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$RUNNER_TEMP/billiard-ssh/known_hosts"
+          )
+
+          export RSYNC_RSH="ssh -p 22 -i $RUNNER_TEMP/billiard-ssh/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/billiard-ssh/known_hosts"
+
+          for file in composer.json composer.lock; do
+            local_hash=$(sha256sum "$file" | cut -d ' ' -f 1)
+            remote_hash=$(ssh "${ssh_args[@]}" "$target" "sha256sum '$site/$file'" | cut -d ' ' -f 1)
+
+            if [ "$local_hash" != "$remote_hash" ]; then
+              echo "Server $file differs. Update PHP dependencies separately before deploying."
+              exit 1
+            fi
+          done
+
+          git ls-files -z -- . \
+            ':(exclude).htaccess' \
+            ':(exclude,glob)**/.htaccess' \
+            ':(exclude)docker-compose.yml' \
+            ':(exclude,glob).github/**' \
+            ':(exclude,glob)storage/**' \
+            ':(exclude,glob)bootstrap/cache/**' \
+            ':(exclude,glob)public/storage/**' \
+            ':(exclude)public/bat/connection.php' \
+            ':(exclude)public/bat/phpmailer/config.php' \
+            ':(exclude)public/bat/twitter_api/config.php' \
+            > "$RUNNER_TEMP/billiard-files"
+
+          echo "Preview: application files"
+          rsync --dry-run --checksum --recursive --links --times \
+            --itemize-changes --from0 \
+            --files-from="$RUNNER_TEMP/billiard-files" \
+            ./ "$target:$site/"
+
+          echo "Preview: built assets"
+          rsync --dry-run --checksum --recursive --links --times \
+            --itemize-changes \
+            public/build/assets/ "$target:$site/public/build/assets/"
+
+          echo "Preview: Vite manifest"
+          rsync --dry-run --checksum --times --itemize-changes \
+            public/build/manifest.json "$target:$site/public/build/manifest.json"
