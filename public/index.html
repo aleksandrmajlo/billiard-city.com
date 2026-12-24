@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="wide wow-animation">
+  <head>
+    <!-- Site Title-->
+    <title>Billiard City - більярдний клуб</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- Stylesheets-->
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Trocchi%7COpen+Sans:300,300italic,400,600,700">
+    <link rel="stylesheet" href="css/style.css?v=1.00.00">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <meta name="google-site-verification" content="e3XIkE_-BNZK7mSbpe7Qw5SnFLFDAiecfVhW_adFAk0" />
+    <meta name="yandex-verification" content="85401b1b84cf2d3e" />
+    <meta name="facebook-domain-verification" content="bl8qz8slrdmzatgnfg6ezah122izk1" />
+		<!--[if lt IE 10]>
+    <div style="background: #212121; padding: 10px 0; box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3); clear: both; text-align:center; position: relative; z-index:1;"><a href="http://windows.microsoft.com/en-US/internet-explorer/"><img src="images/ie8-panel/warning_bar_0000_us.jpg" border="0" height="42" width="820" alt="You are using an outdated browser. For a faster, safer browsing experience, upgrade for free today."></a></div>
+    <script src="js/html5shiv.min.js"></script>
+		<![endif]-->
+  </head>
+  <body>
+    <!-- Page-->
+    <div class="page text-center">
+      <!-- Page Header-->
+      <header class="page-header">
+        <div class="navigation">
+          <div class="navigation-inner"><a href="./" class="navigation-logo"><img src="images/logo.png" width="250" height="89" alt=""></a></div>
+          <div class="navigation-contacts">
+            <div class="media">
+              <div class="media-left"><span class="icon fa-phone"></span></div>
+              <div class="media-body">
+                <!-- <p>Бронювання столів:</p><a href="callto:+380931191929">+38 093 119 19 29</a> -->
+                <p>Бронювання столів:</p><a href="callto:+380675748989">+38 067 574 89 89</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shell">
+          <div class="range range-xs-center range-md-around">
+            <div class="cell-md-4 text-md-left section-lg-120 section-top-34 section-xs-top-60 section-md-top-0 section-lg-top-60 cell-xs-middle">
+              <h1 class="reveal-inline-block text-lg-nowrap">Розслабтеся, граючи в </h1>
+              <h1 class="reveal-inline-block offset-md-top-10">більярд</h1>
+              <hr class="divider divider-md-left">
+              <p class="text-big">
+                Ідеальне місце, де Ви, можете пограти на більярді,
+                зустрітись з друзями,
+                чи просто відпочити від щоденної метушні.</br>
+                Чекаємо Вас:</br>
+                будні з 12:00</br>
+                субота-неділя з 11:00</br>
+                до 23:00<!-- Навіть коли в місті немає світла. -->
+              </p>
+            </div>
+            <a name="mailform"></a>
+            <!--<div class="cell-md-4 img-wrapper veil reveal-lg-block"><img src="images/header-01.png" width="385" height="561" alt="" class="img-positioning"></div>-->
+            <div class="offset-top-0 cell-sm-8 cell-md-5 cell-lg-4 section-lg-top-100 section-md-bottom-120 section-md-top-60 section-top-34 section-bottom-60">
+              <!-- RD Mailform-->
+              <form data-form-output="form-output-global" data-form-type="order" method="post" action="bat/rd-mailform.php"
+					class="rd-mailform text-left offset-md-left--30 form-order">
+                <!-- <div class="form-group"><span class="form-icon fa-calendar"></span>
+                  <label for="contact-name" class="form-label">Виберіть дату</label>
+                  <input id="contact-name" data-time-picker="date" type="text" name="date" data-constraints="@Required" class="form-control">
+                </div> -->
+                <div class="form-group"><span class="form-icon fa-calendar"></span>
+                  <label for="datetime" class="form-label">День броні</label>
+                  <input id="datetime" type="date" name="date" required  class="form-control" data-constraints="@Required">
+                </div>
+                <div class="form-group"><span class="form-icon far fa-clock"></span>
+                  <label for="start_time" class="form-label">Час початку броні</label>
+                  <input id="start_time" type="time" name="start_time" required  class="form-control" data-constraints="@Required">
+                </div>
+                <div class="form-group"><span class="form-icon far fa-clock"></span>
+                  <label for="end_time" class="form-label">Час кінця броні</label>
+                  <input id="end_time" type="time" name="end_time" required  class="form-control" data-constraints="@Required">
+                </div>
+                <div class="form-group">
+<!--                  <span class="form-icon fa-phone"></span>-->
+<!--                  <label for="contact-phone" class="form-label">Телефон</label>-->
+                  <input type="tel" class="form-control"
+                         id="phone_inp"/>
+                  <input type="hidden" id="pnoneHidden" name="phone">
+<!--                  <input id="contact-phone" type="text" name="phone" data-constraints="@Required @Integer"-->
+<!--                         class="form-control">-->
+                </div>
+
+                <div class="form-group"><span class="form-icon fa-envelope-o"></span>
+                  <label for="contact-email" class="form-label">E-mail</label>
+                  <input id="contact-email" type="email" name="email" data-constraints="@Email @Required" class="form-control">
+                </div>
+
+                <div class="form-group">
+                  <select name="table" id="">
+                    <option value="Американский">Американський</option>
+                    <option value="Піраміда">Піраміда</option>
+                    <option value="Снукер">Снукер</option>
+                  </select>
+                  <!-- <input id="contact-email" type="email" name="email" data-constraints="@Email @Required" class="form-control"> -->
+                </div>
+                <!-- <p>4 та 5 травня ми зачинені</br>Веселих Вам свят!</br>у понеділок працюємо з 12:00</p> -->
+                <button type="submit" disabled class="btn btn-block" id="info_order_btn">Забронювати</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Page Content-->
+      <main class="page-content">
+        <section class="bg-gray-light section-90">
+          <div class="shell">
+            <h2>Ласкаво просимо до нашого клубу!</h2>
+            <div class="range counter-wrapper range-xs-center offset-top-25">
+              <div class="cell-md-3 cell-sm-5">
+                <div class="counter-divider offset-top-30 offset-md-top-0">
+                  <!-- CountTo-->
+                  <div class="counter-subtitle">квадратних метрів</div>
+                  <div data-from="0" data-to="400" class="counter"></div>
+                </div>
+                <div class="counter-title">Зона відпочинку</div>
+              </div>
+              <div class="cell-md-3 cell-sm-5">
+                <div class="offset-top-30 offset-md-top-0">
+                  <!-- CountTo-->
+                  <div data-from="0" data-to="7" class="counter"></div>
+                  <div class="counter-title">Столів для піраміди</div>
+                </div>
+              </div>
+              <div class="cell-md-3 cell-sm-5">
+                <div class="counter-divider">
+                  <!-- CountTo-->
+                  <div data-from="0" data-to="5" class="counter"></div>
+                  <div class="counter-title">Американок</div>
+                </div>
+              </div>
+              <div class="cell-md-3 cell-sm-5">
+                <div class="counter-divider offset-top-30 offset-sm-top-0">
+                  <!-- CountTo-->
+                  <div data-from="0" data-to="1" class="counter"></div>
+                  <div class="counter-title">Снукер</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section-90">
+          <div class="shell">
+            <h2>Ціни</h2>
+            <div class="range range-md-middle range-xs-center">
+              <div class="cell-md-4 cell-sm-8 cell-md-push-1">
+                <div class="pricing-box pricing-box-danger">
+                  <div class="pricing-box-title">Піраміда</div>
+                  <div class="pricing-box-panel">
+                    <div class="pricing-box-price"><span class="pricing-box-price-sub">Від</span><span class="pricing-box-price-counter">170</span><span class="pricing-box-price-sup">/ ₴ год.</span></div>
+                  </div>
+                  <div class="pricing-box-body">
+                    <ul class="list-marked">
+                      <li>7 столів</li>
+                      <li>Необмежена кількість гравців</li>
+                      <li>з 12 по 17 - 170 грн/год</li>
+                      <li>з 17 по 23 - 220 грн/год</li>
+                      <li>вихідні з 11 по 23 − 220 грн/год</li>
+                    </ul><a href="#mailform" class="btn-block btn btn-default">Забронювати</a>
+                  </div>
+                </div>
+              </div>
+              <div class="cell-md-4 cell-sm-6 offset-top-30">
+                <div class="pricing-box pricing-box-warning pricing-box-right">
+                  <div class="pricing-box-title">Пул</div>
+                  <div class="pricing-box-panel">
+                    <div class="pricing-box-price"><span class="pricing-box-price-sub">Від</span><span class="pricing-box-price-counter">160</span><span class="pricing-box-price-sup">/ ₴ год.</span></div>
+                  </div>
+                  <div class="pricing-box-body">
+                    <ul class="list-marked">
+                      <li>5 столів</li>
+                      <li>з 12 по 17 - 160 грн/год</li>
+                      <li>з 17 по 23 - 220 грн/год</li>
+                      <li>вихідні з 11 по 23 − 220 грн/год</li>
+                      <!--<li>220 грн з 23:00</li>-->
+                    </ul><a href="#mailform" class="btn-block btn btn-default">Забронювати</a>
+                  </div>
+                </div>
+              </div>
+              <div class="cell-md-4 cell-sm-6 offset-top-30 cell-md-push-2">
+                <div class="pricing-box pricing-box-success pricing-box-left">
+                  <div class="pricing-box-title">Снукер</div>
+                  <div class="pricing-box-panel">
+                    <div class="pricing-box-price"><span class="pricing-box-price-sub">Від</span><span class="pricing-box-price-counter">200</span><span class="pricing-box-price-sup">/ ₴ год.</span></div>
+                  </div>
+                  <div class="pricing-box-body">
+                    <ul class="list-marked">
+                      <li>Світло завжди є</li>
+                      <li>з 12 по 17 - 200 грн/год</li>
+                      <li>з 17 - 240 грн/год</li>
+                      <li>вихідні з 11 по 23 − 240 грн/год</li>
+                      <!--<li>220 грн з 23:00</li>-->
+                    </ul><a href="#mailform" class="btn-block btn btn-default">Забронювати</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section-90 bg-warning context-dark">
+          <div class="shell">
+            <h2>Фотогалерея</h2>
+            <!-- PhotoSwipe-->
+            <div data-photo-swipe-gallery="gallery" class="range">
+
+              <div class="cell-sm-6 cell-md-4">
+                <a data-photo-swipe-item="" data-size="1000x667" href="images/general0.jpg" class="thumbnail">
+                  <img width="351" height="220" src="images/general0.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div>
+                </a>
+              </div>
+
+
+              <div class="cell-sm-6 cell-md-4 offset-top-30 offset-sm-top-0"><a data-photo-swipe-item="" data-size="1000x667" href="images/general1.jpg" class="thumbnail"><img width="351" height="220" src="images/general1.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div></a></div>
+              <div class="cell-sm-6 cell-md-4 offset-top-30 offset-md-top-0"><a data-photo-swipe-item="" data-size="1000x669" href="images/general2.jpg" class="thumbnail"><img width="351" height="220" src="images/general2.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div></a></div>
+              <div class="cell-sm-6 cell-md-4 offset-top-30"><a data-photo-swipe-item="" data-size="1000x664" href="images/general4.jpg" data-author="Michael Hull" class="thumbnail"><img width="351" height="220" src="images/general4.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div></a></div>
+              <div class="cell-sm-6 cell-md-4 offset-top-30"><a data-photo-swipe-item="" data-size="1000x656" href="images/general6.jpg" class="thumbnail"><img width="351" height="220" src="images/general6.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div></a></div>
+              <div class="cell-sm-6 cell-md-4 offset-top-30"><a data-photo-swipe-item="" data-size="750x1000" href="images/general3.jpg" class="thumbnail"><img width="351" height="220" src="images/general3.jpg" alt="">
+                  <div class="caption">
+                    <div class="caption-overlay"></div>
+                  </div></a></div>
+            </div>
+          </div>
+        </section>
+        <section class="section-90">
+          <div class="shell">
+            <h2>Відгуки</h2>
+            <div class="range range-xs-center">
+              <div class="cell-md-10">
+                <!-- Owl Carousel-->
+                <div data-items="1" data-loop="true" data-dots="true" data-nav="true" data-mouse-drag="false" class="owl-carousel owl-carousel-dots-warning owl-navigation">
+                  <blockquote class="quote"><img src="images/userpic1.jpg" width="134" height="134" alt="" class="img-responsive center-block img-circle">
+                    <h5 class="text-bold">Знаючи години, можна спокійно пограти тільки з друзями</h5>
+                    <p>“Хороший заклад. Знаючи години, можна спокійно пограти тільки з друзями. На вихідні ж пробитись буває важко. Дуже класною є наявність можливості бронювати стіл. Дуже, навіть, недорого, йдучи компанією і скинувшись, можна доволі відчутно посидіти по часу. Є курилка, туалет, бар, напевно, до 15 більярдних столів, дартс та спокійний вид з вікна). Приємні люди на барі..словом, не шкода і грошей віддати за час тут проведений) Не можна не рекомендувати”</p>
+                    <p class="big text-sbold">
+                      <cite>Александра Кропивницкая</cite>
+                    </p>
+                  </blockquote>
+                  <blockquote class="quote"><img src="images/userpic2.jpg"" width="134" height="134" alt="" class="img-responsive center-block img-circle">
+                    <h5 class="text-bold">Якщо хочете розслабитись і не влетіти в копійку, то вам сюди</h5>
+                    <p>“Багато де побував на більярді у Львові. Але, якщо хочете розслабитись і не влетіти в копійку, то вам сюди. Так, тут досить старий неоновлений інтер’єр та не дуже нові столи, проте, не найгірше у Львові. Принаймні, приміщення взимку опалюють, а зал не в сигаретному диму. На 2-3 годинки вийти ввечері - те, що треба. Хоч зал і великий, та завжди майже заповнений. Cozy place to stay.”</p>
+                    <p class="big text-sbold">
+                      <cite>Yarik Lyashchuk</cite>
+                    </p>
+                  </blockquote>
+                  <blockquote class="quote"><img src="images/userpic3.jpg" width="134" height="134" alt="" class="img-responsive center-block img-circle">
+                    <h5 class="text-bold">Чудове місце.  Атмосфера затишку і комфорту.</h5>
+                    <p>“Чудове місце. Атмосфера затишку і комфорту перекриває, в принципі, середню якість кию та столів та деяку зношеність шарів. Адміністрація - привітна, ввічлива. Саме через них мені не лінь їхати майже годину в цей заклад. Пиво - дорогувате,  але загалом ціни за гру не кусаються  Рекомендую!”</p>
+                    <p class="big text-sbold">
+                      <cite>Daniel Stub</cite>
+                    </p>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Page Footer-->
+      <footer class="page-footer">
+        <div class="shell">
+          <div class="range text-md-left">
+            <div class="cell-md-3 cell-sm-6">
+              <div class="footer-divider"><span class="icon icon-lg text-warning fa-phone"></span>
+                <p class="text-uppercase text-success footer-heading">Телефон</p>
+                <!-- <h6><a href="callto:+380931191929">+38 093 119 19 29</a></h6> -->
+                <h6><a href="callto:+380675748989">+38 067 574 89 89</a></h6>
+              </div>
+            </div>
+            <div class="cell-md-3 cell-sm-6 offset-top-30 offset-sm-top-0">
+              <div class="footer-divider"><span class="icon icon-lg text-warning fa-map-marker"></span>
+                <p class="text-uppercase text-success footer-heading">Адреса</p>
+                <p><a href="https://goo.gl/maps/xXAidtfJ4PGmKrJK7">вул. Героїв УПА, 77<br class="veil reveal-sm-block"> Львів</a></p>
+              </div>
+            </div>
+            <div class="cell-md-3 cell-sm-6 offset-top-30 offset-md-top-0">
+              <div class="footer-divider"><span class="icon icon-lg text-warning fa-envelope-o"></span>
+                <p class="text-uppercase text-success footer-heading">E-mail</p>
+                <p><a href="mailto:admin@billiard-city.com">admin@billiard-city.com</a></p>
+              </div>
+            </div>
+            <div class="cell-md-3 cell-sm-6 offset-top-30 offset-md-top-0"><span class="icon icon-lg text-warning fa-clock-o"></span>
+              <p class="text-uppercase text-success footer-heading">Час роботи</p>
+              <p>З 12:00 <br class="veil reveal-sm-block"> до останнього клієнта</p>
+            </div>
+          </div>
+        </div>
+        <div class="shell">
+          <hr>
+          <div class="range offset-top-0">
+            <div class="cell-sm-5 text-sm-right cell-sm-push-1">
+              <ul class="list-inline">
+                <li><a href="https://www.facebook.com/BilliardCity/" class="icon icon-circle fa-facebook"></a></li>
+                <li><a href="#" class="icon icon-circle fa-twitter"></a></li>
+                <li><a href="#" class="icon icon-circle fa-instagram"></a></li>
+              </ul>
+            </div>
+            <div class="cell-sm-7 text-sm-left offset-top-10 offset-sm-top-0">
+              <p>&#169; <span id="copyright-year"></span> Billiard City. ПП «Модум». Всі права захищені. <a href="https://billiard-city.com/privacy">Політика конфіденційності</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- Coded by Mnemon1k-->
+      <!-- {%FOOTER_LINK}-->
+    </div>
+
+
+    <!-- Global Mailform Output-->
+    <div id="form-output-global" class="snackbars"></div>
+    <!-- PhotoSwipe Gallery-->
+    <div tabindex="-1" role="dialog" aria-hidden="true" class="pswp">
+      <div class="pswp__bg"></div>
+      <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+        </div>
+        <div class="pswp__ui pswp__ui--hidden">
+          <div class="pswp__top-bar">
+            <div class="pswp__counter"></div>
+            <button title="Закрити (Esc)" class="pswp__button pswp__button--close"></button>
+            <button title="Поділитися" class="pswp__button pswp__button--share"></button>
+            <button title="Перемкнути повний екран" class="pswp__button pswp__button--fs"></button>
+            <button title="Збільшення / зменшення масштабу" class="pswp__button pswp__button--zoom"></button>
+            <div class="pswp__preloader">
+              <div class="pswp__preloader__icn">
+                <div class="pswp__preloader__cut">
+                  <div class="pswp__preloader__donut"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+            <div class="pswp__share-tooltip"></div>
+          </div>
+          <button title="Попередній (стрілка ліворуч)" class="pswp__button pswp__button--arrow--left"></button>
+          <button title="Далі (стрілка праворуч)" class="pswp__button pswp__button--arrow--right"></button>
+          <div class="pswp__caption">
+            <div class="pswp__caption__cent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Load Facebook SDK for JavaScript -->
+	<div id="fb-root"></div>
+	<script>
+	  window.fbAsyncInit = function() {
+	    FB.init({
+	      xfbml            : true,
+	      version          : 'v3.3'
+	    });
+	  };
+
+	  (function(d, s, id) {
+	  var js, fjs = d.getElementsByTagName(s)[0];
+	  if (d.getElementById(id)) return;
+	  js = d.createElement(s); js.id = id;
+	  js.src = 'https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js';
+	  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));</script>
+	<!-- Your customer chat code -->
+	<div class="fb-customerchat"
+	  attribution=setup_tool
+	  page_id="122439185162869"
+	  logged_in_greeting="Доброго дня! Чим ми можемо вам допомогти?"
+      logged_out_greeting="Доброго дня! Чим ми можемо вам допомогти?">
+	</div>
+    <!-- Java script-->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@9.10.8/dist/sweetalert2.min.css" />
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9.10.8/dist/sweetalert2.all.min.js" ></script>
+    <style>
+      .custom-popup p{
+         font-size: 1.35rem;
+      }
+      .custom-popup h5{
+        margin-bottom: 10.5px;
+      }
+    </style>
+
+    <script src="js/core.min.js"></script>
+    <script src="js/script.js?v=1.00.01"></script>
+    <link href="/libs/intl-tel-input/build/css/intlTelInput.css" rel="stylesheet">
+    <script src="libs/intl-tel-input/build/js/intlTelInput.min.js"></script>
+    <script src="js/my.js"></script>
+
+
+  </body>
+</html>

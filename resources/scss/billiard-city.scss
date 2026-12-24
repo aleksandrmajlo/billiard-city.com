@@ -1,0 +1,406 @@
+///resources/scss/billiard-city.scss
+/* ============================================================
+   Local fonts
+   No external Google Fonts / FontAwesome requests
+   ============================================================ */
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("/fonts/open-sans/open-sans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("/fonts/open-sans/open-sans-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("/fonts/open-sans/open-sans-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Trocchi";
+    src: url("/fonts/trocchi/trocchi-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* FontAwesome old local font */
+@font-face {
+    font-family: "FontAwesome";
+    src: url("/fonts/fontawesome-webfont.woff2?v=4.5.0") format("woff2"),
+         url("/fonts/fontawesome-webfont.woff?v=4.5.0") format("woff");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+/* Native select replacement for old Select2 */
+.form-order {
+  .form-group-select {
+    position: relative;
+  }
+
+  .bc-native-select {
+    width: 100%;
+    height: 40px;
+    padding: 0 42px 0 20px;
+
+    color: #fff;
+    font-family: Open Sans, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 40px;
+
+    background-color: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 0;
+    box-shadow: none;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    cursor: pointer;
+  }
+
+  .bc-native-select:focus {
+    outline: 0;
+    border-color: #e7c056;
+    box-shadow: 0 0 0 1px rgba(231, 192, 86, 0.45);
+  }
+
+  .bc-native-select option {
+    color: #000;
+    background: #fff;
+  }
+
+  .form-group-select::after {
+    content: "\f107";
+    // font-family: "Font Awesome 5 Free";
+    // font-weight: 900;
+
+    font-family: "FontAwesome";
+    font-weight: normal;
+
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #fff;
+    font-size: 16px;
+    pointer-events: none;
+  }
+}
+
+/* Reviews slider compatibility */
+.reviews-section {
+    position: relative;
+    padding-bottom: 110px;
+}
+
+.reviews-section .cell-md-10 {
+    position: relative;
+}
+
+.bc-simple-slider {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.bc-simple-slider .quote {
+    position: relative;
+    max-width: 970px;
+    min-height: 320px;
+    margin: 78px auto 0;
+    padding: 115px 90px 55px;
+    background: #e7c056;
+    border: 0;
+    color: #fff;
+    text-align: center;
+}
+
+.bc-simple-slider .quote img {
+    position: absolute;
+    top: -67px;
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 134px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.bc-simple-slider .quote h5 {
+    max-width: 720px;
+    margin: 0 auto 22px;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.bc-simple-slider .quote p {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #fff;
+}
+
+.bc-simple-slider .quote cite,
+.bc-simple-slider .quote .big {
+    color: rgba(0, 0, 0, 0.24);
+    font-style: normal;
+    font-weight: 700;
+}
+
+.bc-simple-slider-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 5;
+    width: calc(100% + 66px);
+    max-width: 1036px;
+    transform: translate(-50%, 28px);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.bc-simple-slider-btn {
+    width: 66px;
+    height: 66px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: rgba(177, 141, 18, 0.92);
+    color: #fff;
+    font-size: 0;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.bc-simple-slider-btn::before {
+    // font-family: "Font Awesome 5 Free";
+    // font-weight: 900;
+    font-family: "FontAwesome";
+    font-weight: normal;
+    font-size: 34px;
+    line-height: 66px;
+
+}
+
+.bc-simple-slider-btn-prev::before {
+    content: "\f104";
+}
+
+.bc-simple-slider-btn-next::before {
+    content: "\f105";
+}
+
+@media (max-width: 991px) {
+    .reviews-section {
+        padding-bottom: 90px;
+    }
+
+    .bc-simple-slider .quote {
+        margin-top: 70px;
+        padding: 105px 30px 45px;
+    }
+
+    .bc-simple-slider-nav {
+        position: static;
+        width: auto;
+        max-width: none;
+        margin-top: 24px;
+        transform: none;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .bc-simple-slider-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    .bc-simple-slider-btn::before {
+        font-size: 26px;
+        line-height: 48px;
+    }
+}
+
+.form-order {
+    .form-group {
+        position: relative;
+    }
+
+    .form-label {
+        position: absolute;
+        left: 50px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 14px;
+        line-height: 1;
+        pointer-events: none;
+        transition: all 0.18s ease;
+    }
+
+    .form-label.focus,
+    .form-label.not-empty {
+        top: 3px;
+        transform: none;
+        font-size: 10px;
+        color: #e7c056;
+    }
+
+    /* Только input с label */
+    input.rd-input-target {
+        padding-top: 16px;
+        padding-bottom: 4px;
+        color: inherit;
+    }
+
+    input[type="date"].rd-input-target,
+    input[type="time"].rd-input-target {
+        padding-left: 50px;
+        padding-right: 32px;
+    }
+
+    /* Скрываем нативные __ / -- пока поле пустое */
+    input[type="date"].rd-input-target:not(.not-empty):not(:focus),
+    input[type="time"].rd-input-target:not(.not-empty):not(:focus) {
+        color: transparent !important;
+    }
+
+    input[type="date"].rd-input-target.not-empty,
+    input[type="date"].rd-input-target:focus,
+    input[type="time"].rd-input-target.not-empty,
+    input[type="time"].rd-input-target:focus {
+        color: inherit !important;
+    }
+
+    /* Телефон не трогаем */
+    input[type="tel"].form-control {
+        padding-top: 8px;
+        padding-bottom: 7px;
+    }
+}
+
+.form-order {
+    .has-error .form-control,
+    .has-error .bc-native-select,
+    .has-error .iti input {
+        border-bottom-color: #ff4d4f !important;
+        box-shadow: 0 1px 0 #ff4d4f !important;
+    }
+
+    .has-error .form-label,
+    .has-error .form-icon {
+        color: #ff6b6b !important;
+    }
+
+    .form-validation {
+        display: block;
+        margin-top: 6px;
+        padding-left: 50px;
+        color: #ff6b6b;
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    .form-order-message {
+        margin-top: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.35;
+        border-radius: 2px;
+    }
+
+    .form-order-message--error {
+        color: #ffd6d6;
+        background: rgba(255, 77, 79, 0.14);
+        border: 1px solid rgba(255, 77, 79, 0.45);
+    }
+
+    .form-order-message--success {
+        color: #e7ffe7;
+        background: rgba(82, 196, 26, 0.14);
+        border: 1px solid rgba(82, 196, 26, 0.45);
+    }
+
+    .btn.is-loading {
+        opacity: 0.75;
+        pointer-events: none;
+    }
+}
+
+.iti {
+    width: 100%;
+}
+
+.iti__dropdown-content,
+.iti__country-list,
+.iti__country,
+.iti__search-input {
+    color: #111;
+}
+
+.iti__selected-country {
+    color: #fff;
+}
+
+.iti__search-input {
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.iti__country.iti__highlight {
+    background: #f3f3f3;
+}
+
+.iti {
+    width: 100%;
+}
+
+.iti__selected-country {
+    color: #fff;
+}
+
+.iti__selected-dial-code {
+    color: #fff;
+}
+
+.iti__dropdown-content {
+    color: #111;
+    background: #fff;
+}
+
+.iti__country {
+    color: #111;
+}
+
+.iti__country.iti__highlight {
+    background: #f2f2f2;
+}
+
+.iti__search-input {
+    color: #111;
+    background: #fff;
+    border: 1px solid #ddd;
+}
