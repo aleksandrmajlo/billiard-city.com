@@ -2,6 +2,7 @@
 import './bootstrap';
 import Swal from 'sweetalert2';
 
+
 /*
 import intlTelInput from 'intl-tel-input';
 import 'intl-tel-input/styles';

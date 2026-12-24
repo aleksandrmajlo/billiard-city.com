@@ -13,6 +13,7 @@ class HomeController extends Controller
     public function index()
     {
         $hero = HeroContent::query()->first();
+
         return view('home', compact('hero'));
     }
 
