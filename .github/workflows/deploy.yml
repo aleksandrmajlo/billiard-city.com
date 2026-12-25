@@ -57,7 +57,7 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/billiard-ssh/known_hosts"
           chmod 600 "$RUNNER_TEMP/billiard-ssh/key" "$RUNNER_TEMP/billiard-ssh/known_hosts"
 
-      - name: Preview deployment
+      - name: Deploy to production
         shell: bash
         run: |
           set -euo pipefail
@@ -99,17 +99,17 @@ jobs:
             ':(exclude)public/bat/twitter_api/config.php' \
             > "$RUNNER_TEMP/billiard-files"
 
-          echo "Preview: application files"
-          rsync --dry-run --checksum --recursive --links --times \
+          echo "Deploy: application files"
+          rsync --checksum --recursive --links --times \
             --itemize-changes --from0 \
             --files-from="$RUNNER_TEMP/billiard-files" \
             ./ "$target:$site/"
 
-          echo "Preview: built assets"
-          rsync --dry-run --checksum --recursive --links --times \
+          echo "Deploy: built assets"
+          rsync --checksum --recursive --links --times \
             --itemize-changes \
             public/build/assets/ "$target:$site/public/build/assets/"
 
-          echo "Preview: Vite manifest"
-          rsync --dry-run --checksum --times --itemize-changes \
+          echo "Deploy: Vite manifest"
+          rsync --checksum --times --itemize-changes \
             public/build/manifest.json "$target:$site/public/build/manifest.json"
