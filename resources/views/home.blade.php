@@ -148,7 +148,7 @@
     'resources/js/app.js'
     ])
 </head>
-<body>
+<body class="mdi-yeast1111">
 <div class="page text-center">
     <!-- HEADER -->
     <header class="page-header">
